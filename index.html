@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -185,7 +184,7 @@ function showEnd(list){$("hint").style.display="none";$("dlg").style.display="no
 $("start").onclick=()=>{$("title").classList.add("gone");$("hud").classList.add("on");jingle(440);
   if(C.music){bgm=new Audio(C.music);bgm.loop=true;bgm.volume=.5;bgm.play().catch(()=>{})}
   setTimeout(spawn,700)};
-$("ask").onclick=()=>{jingle(660);for(let k=0;k<8;k++)setTimeout(()=>burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.4),26),k*260)};
+$("ask").onclick=()=>{$("msg").textContent=C.answer;jingle(660);for(let k=0;k<8;k++)setTimeout(()=>burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.4),26),k*260)};
 
 const w=$("who");w.innerHTML="";const mk=(l,n)=>{const d=document.createElement("div"),b=document.createElement("b");b.textContent=n;d.append(l,b);return d};const hh=document.createElement("div");hh.textContent="♥";w.append(mk("P1 ",C.myName),hh,mk("P2 ",C.herName));
 $("letter").textContent=C.letter;$("sig").textContent="— "+C.myName;$("ask").textContent=C.ask;
